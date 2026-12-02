@@ -32,6 +32,7 @@ contract Auction {
     }
 
     modifier validBid() {
+        require(msg.value > 0, "Bid must be greater than zero.");
         require(msg.value >= highestBid.amount * 105 / 100, "Bid must be at least 5% higher.");
         _;
     }

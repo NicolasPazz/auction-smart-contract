@@ -6,7 +6,7 @@ Deployed and verified on Sepolia: [`0x2820c61c...b28a`](https://sepolia.ethersca
 
 ## Rules
 
-- A bid is accepted only while the auction is active and if it is at least 5% higher than the current highest bid.
+- A bid is accepted only while the auction is active, if it is greater than zero and at least 5% higher than the current highest bid.
 - A bid placed in the last 10 minutes extends the deadline by 10 minutes.
 - During the auction, a bidder can withdraw any amount deposited above their last valid bid.
 - When the owner ends the auction, losing bidders are refunded their deposits minus a 2% fee, and the owner receives the winning bid.
