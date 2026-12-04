@@ -119,6 +119,15 @@ contract Auction {
             }
         }
 
+        address winner = highestBid.bidder;
+        uint256 winnerExcess = totalDeposits[winner] - highestBid.amount;
+        if (winnerExcess > 0) {
+            totalDeposits[winner] = highestBid.amount;
+            uint256 refundAmount = winnerExcess * 98 / 100;
+            payable(winner).transfer(refundAmount);
+            emit DepositPartiallyRefunded(winner, refundAmount);
+        }
+
         if (highestBid.amount > 0) {
             payable(owner).transfer(highestBid.amount);
         }
