@@ -25,6 +25,7 @@ contract Auction {
     event AuctionExtended(uint256 newDeadline);
     event DepositRefunded(address indexed bidder, uint256 amount);
     event DepositPartiallyRefunded(address indexed bidder, uint256 amount);
+    event FeesWithdrawn(address indexed owner, uint256 amount);
 
     modifier auctionActive() {
         require(block.timestamp < deadline && !finished, "Auction finished.");
@@ -146,5 +147,12 @@ contract Auction {
         uint256 refundAmount = excess * 98 / 100;
         payable(msg.sender).transfer(refundAmount);
         emit DepositPartiallyRefunded(msg.sender, refundAmount);
+    }
+
+    function withdrawFees() external onlyOwner auctionFinished noReentrancy {
+        uint256 fees = address(this).balance;
+        require(fees > 0, "No fees to withdraw.");
+        payable(owner).transfer(fees);
+        emit FeesWithdrawn(owner, fees);
     }
 }

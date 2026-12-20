@@ -18,12 +18,13 @@ Deployed and verified on Sepolia: [`0x2820c61c...b28a`](https://sepolia.ethersca
 | `placeBid()` | Places a bid (payable). |
 | `withdrawExcess()` | Refunds the difference between the caller's deposits and their last valid bid. |
 | `endAuction()` | Owner only. Ends the auction, refunds losing bidders and pays the owner. |
+| `withdrawFees()` | Owner only. Once the auction has ended, withdraws the 2% fees kept from refunds. |
 | `getWinner()` | Returns the winner and the winning amount once the auction has ended. |
 | `getAllBids()` | Returns every bid placed. |
 
 ## Events
 
-`AuctionStarted`, `NewBid`, `AuctionExtended`, `AuctionEnded`, `DepositRefunded`, `DepositPartiallyRefunded`.
+`AuctionStarted`, `NewBid`, `AuctionExtended`, `AuctionEnded`, `DepositRefunded`, `DepositPartiallyRefunded`, `FeesWithdrawn`.
 
 ## Security
 
