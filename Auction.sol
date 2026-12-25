@@ -76,6 +76,7 @@ contract Auction {
     }
 
     constructor(uint256 durationInMinutes) {
+        require(durationInMinutes > 0, "Duration must be greater than zero.");
         owner = msg.sender;
         deadline = block.timestamp + (durationInMinutes * 1 minutes);
         finished = false;
